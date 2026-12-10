@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232622-8FF7-PinedaMontoyaSeparatingWeightsForThreeGraphOperators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each of the following three operators, ask whether this analogue of Theorem 1.2 holds for every admissible support. For a fixed support $G$, let $E$ be its set of actual edges or arcs. Is there a nonzero homogeneous polynomial $P_G\\in\\mathbb Z[w_e:e\\in E]$ of some degree $d\\in\\mathbb N$ such that for every $w\\in(0,\\infty)^E$, the weighting is separating for the operator if and only if $P_G(w)\\ne 0$? Both the polynomial and its degree may depend on the support and the operator.\n\n1. **Symmetric normalized Laplacian.** For a connected simple undirected support, let $A$ be its weighted adjacency matrix and set $D_{ii}=\\sum_j A_{ij}$. The operator is $I-D^{-1/2}AD^{-1/2}$. Condition S3 applies to eigenvectors orthogonal to $(\\sqrt{D_{ii}})_i$.\n2. **Weighted adjacency matrix.** For a connected simple undirected support, the operator is $A$. Condition S3 applies to eigenvectors with eigenvalues strictly below the largest eigenvalue.\n3. **Receiving-degree Laplacian.** For a loopless directed support with a spanning out-arborescence, set $B_{ij}=w_{j\\to i}$ when the arc $j\\to i$ exists and zero otherwise. The operator is $\\operatorname{diag}(\\sum_j B_{ij})-B$, considered over the complex numbers. Condition S3 applies to eigenvectors with nonzero eigenvalues.\n\nEach question ranges over all of its admissible supports. The Lean target asserts that at least one of the three questions has an affirmative answer.",
+          "title": "Polynomial certificates for separating weights of three graph operators",
+          "value": "The three questions test how far fixed-support spectral separation for the combinatorial Laplacian extends to other operators. The polynomial criterion requires simple spectrum, nonvanishing of every eigenvector coordinate and pairwise distinctness on the designated modes at the same weightings."
+        },
+        "zh": {
+          "statement": "对下列三种算子，分别问定理 1.2 的下述推广是否对每个符合条件的支撑图成立。给定支撑图 $G$，记 $E$ 为其实际的无向边集或有向弧集。是否存在次数为某个 $d\\in\\mathbb N$ 的非零齐次多项式 $P_G\\in\\mathbb Z[w_e:e\\in E]$，使得对任意 $w\\in(0,\\infty)^E$，权重 $w$ 对相应算子是分离的当且仅当 $P_G(w)\\ne 0$？次数和多项式都可以依赖于支撑图和算子。\n\n1. **对称归一化拉普拉斯矩阵。** 对连通简单无向支撑图，记其加权邻接矩阵为 $A$，令 $D_{ii}=\\sum_j A_{ij}$。算子为 $I-D^{-1/2}AD^{-1/2}$。条件 S3 适用于与向量 $(\\sqrt{D_{ii}})_i$ 正交的特征向量。\n2. **加权邻接矩阵。** 对连通简单无向支撑图，算子为 $A$。条件 S3 适用于特征值严格小于最大特征值的特征向量。\n3. **入度拉普拉斯矩阵。** 对含生成外向树的无自环有向支撑图，令 $B_{ij}=w_{j\\to i}$（若弧 $j\\to i$ 存在），其余矩阵元为零。算子为 $\\operatorname{diag}(\\sum_j B_{ij})-B$，视作复矩阵。条件 S3 适用于特征值非零的特征向量。\n\n三个子问分别量化各自的全部支撑图。Lean 目标表述至少有一个子问得到肯定回答。",
+          "title": "三种图算子是否都有分离权重的多项式判据？",
+          "value": "三个子问考察组合拉普拉斯矩阵在固定支撑上的谱分离性质能否推广到其他算子。多项式判据要求同一组权重同时保证单谱、每个特征向量的各坐标非零，以及指定模态的坐标两两不同。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Santiago Pineda Montoya",
+          "Edisson Gallego González",
+          "Jaiberth Porras Barrera",
+          "Johan Heriberto Rúa Muñoz"
+        ],
+        "locator": "arXiv:2611.21979v1, Section 7, Question 7.5 (Other operators), printed p. 14. Definition 1.1 and Theorem 1.2 are on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz posed the three extensions. Poignard, Pereira and Pade proved generic simple directed Laplacian spectrum in the cited setting. The Trureturing formalization gives a refutation for each operator.",
+        "revision": "824330749b2efeb841544406e99991d3ee23a50d",
+        "sha256": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a"
+      },
+      "state": "preparing",
+      "target_digest": "c695d42a6276da440c8671bc26132cc8fed6ef72d0f8bf7b80905143885ca02d"
+    }
+  }
 }
