@@ -24,6 +24,30 @@
           "value": "三个子问考察组合拉普拉斯矩阵在固定支撑上的谱分离性质能否推广到其他算子。多项式判据要求同一组权重同时保证单谱、每个特征向量的各坐标非零，以及指定模态的坐标两两不同。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bound excludes empty and singleton supports. Connectedness and strictly positive edge weights give strictly positive undirected degrees. Zero-weight assignments are outside the domain, whereas eigenvectors at eigenvalue zero remain subject to the second separation condition.",
+        "correspondence": {
+          "conclusion": "Each branch asserts that every admissible support has a single nonzero homogeneous polynomial with integer coefficients whose nonvanishing is equivalent to separation throughout the positive weight domain. The frozen proposition is the disjunction of the three branches.",
+          "correspondence": "The positive weight predicate, matrix constructions, eigenvector predicate and coordinate injectivity implement the manuscript. The existential degree and polynomial are inside the quantifier over supports and outside the quantifier over weights. Real evaluation uses the integer coefficient map.",
+          "definitions": "For an undirected simple support the weight belongs to the unordered edge, and nonedges have matrix entry zero. For the directed support the weight belongs to the ordered arc, and the column is its tail. The operators use symmetric normalization, the weighted adjacency itself, and the complexification of the receiving-degree Laplacian, respectively.",
+          "hypotheses": "Each finite support has at least two vertices. The two undirected graphs are connected. The directed graph has no loops and contains a spanning tree oriented away from its root. Weights are real and strictly positive on every actual edge or arc.",
+          "reviewer": "site-review--LhedCANkcF59-eREbnDo3EjMGmUuaEpoC_s2Vbsb3M",
+          "scope": "The paper asks about all three operators in Question 7.5. The frozen registration follows the pinned dossier in choosing a support-dependent natural degree, connected undirected supports, symmetric normalization, the receiving convention and the three stated mode predicates. The disjunction records whether any entire branch holds, and its negation settles each branch. The common second separation condition suffices for the three counterexamples. Questions 7.3 and 7.4 independently concern the combinatorial Laplacian.",
+          "source_statement": "The four authors ask three operator analogues of Theorem 1.2 in arXiv version 2611.21979v1, section 7, Question 7.5, page 14. Definition 1.1 and Theorem 1.2 on page 2 give the separation conditions and the model certificate."
+        },
+        "dependencies": "The frozen target uses Mathlib definitions for graphs, quiver arborescences, matrices, eigenvectors and multivariate polynomials. Poignard, Pereira and Pade supply directed generic simplicity as background. The pinned Trureturing result gives the complete refutation.",
+        "domains": "Vertex labels use the first n finite indices. Unordered edges and ordered arcs index the real weight variables. Right eigenvectors are real in the symmetric branches and complex in the directed branch.",
+        "evidence": {
+          "audit_sha256": "27c825c8d3ad65d462a23af1dabcba1aa646f5835967a04f06db0291b130dbb9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dab8b0a4426afbcbc044b9664e38625ba468e37b51aa559c0ba206e251adc61f"
+        },
+        "nonvacuity": "Each of the three graph classes is nonempty and admits strictly positive weights. The solution uses an undirected path on five vertices for both symmetric operators and a directed path on three vertices for the receiving-degree operator.",
+        "preparer": "site-publication-824330749b2efeb841544406e99991d3ee23a50d",
+        "reviewer": "site-review--LhedCANkcF59-eREbnDo3EjMGmUuaEpoC_s2Vbsb3M",
+        "source_sha256": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a",
+        "target_digest": "c695d42a6276da440c8671bc26132cc8fed6ef72d0f8bf7b80905143885ca02d"
+      },
       "source": {
         "authors": [
           "Santiago Pineda Montoya",
@@ -37,7 +61,7 @@
         "revision": "824330749b2efeb841544406e99991d3ee23a50d",
         "sha256": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c695d42a6276da440c8671bc26132cc8fed6ef72d0f8bf7b80905143885ca02d"
     }
   }
