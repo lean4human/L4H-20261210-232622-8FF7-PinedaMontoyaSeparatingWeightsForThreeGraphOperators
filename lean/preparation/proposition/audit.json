@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is allowed. An identically zero polynomial is excluded, and assignments with any zero or negative coordinate are outside the certificate domain.",
+      "clause": "certificate",
+      "conclusion": "The displayed equivalence tests all three separation conditions jointly against nonzero real polynomial evaluation in both directions.",
+      "definitions": "A variable is indexed by an actual edge or arc. The multivariate polynomial has integer coefficients and is evaluated after mapping its coefficients into the real field.",
+      "dependencies": "All three anchored branches use Mathlib multivariate evaluation, homogeneity and the same integer coefficient map. The variables and separation predicates remain branch specific.",
+      "hypotheses": "The polynomial is nonzero as a formal polynomial and homogeneous of a natural degree. Positivity applies separately to every coordinate of the weight function.",
+      "nonvacuity": "The constant assignment of weight one is in the domain of each admissible support. Its inclusion imposes the same equivalence as every other positive assignment.",
+      "quantifiers": "Each operator branch first quantifies over all admissible supports, then chooses a degree and polynomial for that support before testing all positive weights.",
+      "scope_and_credit": "Theorem 1.2 supplies the certificate model. Question 7.5 gives no explicit degree formula for the new operators, so the frozen analogue existentially quantifies the degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absent entries are zero in the matrices. Actual edges and arcs carry positive weights, including the single edge or arc in an admissible two-vertex example.",
+      "clause": "support-and-weights",
+      "conclusion": "A graph is bound before its polynomial and weights. Varying the weight function therefore keeps the underlying support and available variables fixed.",
+      "definitions": "The edge set of a simple graph indexes unordered pairs. The directed arc type is the subtype of ordered pairs satisfying the adjacency relation.",
+      "dependencies": "The local positivity predicate compares real weights with zero. The three certificate branches supply the domains of actual edges or ordered arcs.",
+      "hypotheses": "The two symmetric operators use a connected simple graph. The directed branch uses a loopless support with a spanning out-arborescence.",
+      "nonvacuity": "Connected paths and out-directed paths give admissible supports, and assigning one to all actual edges or arcs satisfies the weight assumptions.",
+      "quantifiers": "The positivity predicate universally quantifies over the weight variables of the given support. Each branch binds a graph before its weight function, as the certificate anchor records.",
+      "scope_and_credit": "Connected simple supports and the lower bound are inherited from the original Theorem 1.2. Question 7.5 explicitly singles out fixed support and the spanning diverging tree setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root reaches itself by the empty path. Incoming degree zero at the root is allowed. Additional arcs in the original support are compatible with the subdigraph requirement.",
+      "clause": "spanning-out-arborescence",
+      "conclusion": "The arborescence condition selects supports containing a spanning tree whose directed paths run from its root out to all vertices.",
+      "definitions": "The subdigraph is defined on the full finite vertex type, and the quiver lifts its ordered adjacency relation to directed arrows.",
+      "dependencies": "The Mathlib quiver arborescence class supplies the root and the uniqueness of its directed paths. The support order relation supplies subdigraph containment.",
+      "hypotheses": "Subdigraph containment requires every arrow of the arborescence to exist in the support. Looplessness is a separate hypothesis of the directed certificate branch.",
+      "nonvacuity": "The directed path on three vertices with both arrows oriented away from its initial vertex is itself an admissible spanning out-arborescence.",
+      "quantifiers": "For each admitted directed support there must exist a spanning subdigraph with an arborescence root and a unique directed path from that root to every vertex.",
+      "scope_and_credit": "The diverging spanning tree comes directly from Question 7.5. The paper attributes generic simplicity on this class to Theorem 6.6 of Poignard, Pereira and Pade.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The connected positive-weight domain avoids vanishing denominators. All right eigenvectors, including the trivial mode, are tested for nonzero coordinates.",
+      "clause": "normalized-operator",
+      "conclusion": "The normalized separation predicate uses the real right spectrum. Its distinct-coordinate condition uses the dot product with the vector of square-root degrees.",
+      "definitions": "Each matrix entry subtracts weighted adjacency divided by the product of the square roots of the two row degrees from the identity entry.",
+      "dependencies": "The construction uses Mathlib square roots and matrix entries. The identical formula is recorded in the pinned normalization definition used by the solution.",
+      "hypotheses": "Connectedness at order at least two gives a neighbor for each vertex. Strictly positive edge weights therefore make each degree positive.",
+      "nonvacuity": "The normalized operator exists on a positively weighted path and its square-root degree vector is nonzero on the admissible domain.",
+      "quantifiers": "Every connected simple undirected support at the allowed orders is quantified, and the matrix is formed anew from each positive weighting.",
+      "scope_and_credit": "Question 7.5 names the normalized Laplacian. The frozen manuscript makes the symmetric normalization and the square-root degree mode explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A top-eigenvalue vector is outside the third condition and remains subject to the second. A zero eigenvalue is also subject to the second.",
+      "clause": "adjacency-operator",
+      "conclusion": "A specified eigenvalue lies below the largest eigenvalue exactly when a larger eigenvalue exists. The Lean condition therefore selects precisely the stated modes.",
+      "definitions": "Weighted adjacency is symmetric and uses the weight of the unordered pair for each edge. It is zero on nonedges and on the diagonal.",
+      "dependencies": "Mathlib supplies the right matrix action and eigenvalue predicate. Finiteness and symmetry justify the comparison with a largest real eigenvalue.",
+      "hypotheses": "All actual edge weights are strictly positive. The eigenvalue comparison takes place in the real spectrum of this finite symmetric matrix.",
+      "nonvacuity": "The path on five vertices belongs to this graph class. The pinned solution records a nonzero null vector with vanishing coordinates for every positive weighting of that path.",
+      "quantifiers": "Each fixed connected simple support and each positive weight function on that support determine the matrix used to test all real right eigenvectors.",
+      "scope_and_credit": "Question 7.5 asks the fixed-support adjacency analogue. Connectedness and the top-mode convention are explicit in this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root may have zero incoming degree, which is allowed in the receiving Laplacian. The second separation clause includes the zero-eigenvalue mode.",
+      "clause": "directed-operator",
+      "conclusion": "The directed separation test uses complex right eigenvectors and limits the distinct-coordinate clause to eigenvalues different from zero.",
+      "definitions": "A matrix entry reads the arc from the column to the row. The diagonal uses the sum of that same receiving row, and complexification maps each real entry into the complex field.",
+      "dependencies": "Mathlib quiver arborescences encode the spanning structure, and the real-to-complex map preserves the entries of the receiving-degree operator.",
+      "hypotheses": "The spanning subdigraph retains all vertices and is an arborescence with arrows away from its root. Positivity applies to ordered arcs of the full support.",
+      "nonvacuity": "The three-vertex out-directed path is admissible. The pinned witness is its last coordinate vector and meets the stated right-eigenvector convention.",
+      "quantifiers": "The branch quantifies over all orders and loopless supports with a spanning out-arborescence, and tests each positive arc weighting after choosing its certificate.",
+      "scope_and_credit": "The spanning diverging tree condition is in Question 7.5. Cited Theorem 6.6 concerns generic simplicity. Trureturing supplies the refutation of full separation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A root at eigenvalue zero is permitted and is tested for multiplicity on the same basis as other roots.",
+      "clause": "simple-spectrum",
+      "conclusion": "The condition matches pairwise distinct eigenvalues, with algebraic multiplicity counted by the characteristic polynomial.",
+      "definitions": "Separability of the characteristic polynomial gives no multiple roots in the splitting field. These finite matrices split over their assigned fields.",
+      "dependencies": "The frozen target uses Mathlib characteristic polynomials and the separability predicate over the field chosen for the operator.",
+      "hypotheses": "The undirected real operators are symmetric, and the directed operator is considered over the complex field.",
+      "nonvacuity": "The characteristic polynomial has the dimension of the operator as its degree. Each admissible dimension is at least two.",
+      "quantifiers": "The first condition applies to each operator and every test weighting in its positive domain, with no restriction to a selected eigenmode.",
+      "scope_and_credit": "Definition 1.1 gives the simple spectrum condition. The directed literature cited in Question 7.5 supplies a result for this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eigenvalue zero has the same status as all other eigenvalues here. Repeated eigenvalues do not remove vectors from the scope of this condition.",
+      "clause": "all-eigenvector-coordinates",
+      "conclusion": "Every coordinate must be nonzero. One zero coordinate of a nonzero right eigenvector violates the condition and therefore violates separation.",
+      "definitions": "The matrix acts by multiplication on a column vector. The Mathlib eigenvector predicate excludes the zero vector and implies the eigenvector equation.",
+      "dependencies": "The Mathlib right-action linear map and eigenvector predicate express the property. The pinned refutation invokes this condition in all three branches.",
+      "hypotheses": "The field is real for both symmetric operators and complex for the receiving-degree Laplacian. No mode condition is imposed by this clause.",
+      "nonvacuity": "The pinned path witnesses have a nonzero coordinate and a zero coordinate, so their zero coordinates genuinely violate the universally quantified condition.",
+      "quantifiers": "The quantifiers range over every eigenvalue, every nonzero right eigenvector at that eigenvalue and every vertex coordinate.",
+      "scope_and_credit": "Definition 1.1 imposes this condition on every eigenvector of the original operator. Its analogue is common to all three questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mode restriction belongs to the third condition only. In particular the second condition still tests coordinates for all eigenvectors at zero.",
+      "clause": "distinct-mode-coordinates",
+      "conclusion": "Each operator requires pairwise distinct coordinates of all of the vectors in its designated modes.",
+      "definitions": "Injectivity of the vector as a function of the vertex index is equivalent to different values at distinct vertices.",
+      "dependencies": "Mathlib provides injectivity and the matrix eigenvector and eigenvalue predicates. The orthogonality check is the explicit real coordinate sum.",
+      "hypotheses": "The normalized branch uses orthogonality to the square-root degree vector. The adjacency and directed branches use the strict spectral comparison and the nonzero eigenvalue test.",
+      "nonvacuity": "The connected positive-weight symmetric examples have nontrivial modes at orders at least two, and an out-directed path with positive arc weights has nonzero eigenvalues.",
+      "quantifiers": "For every pair consisting of an eigenvalue and a nonzero right eigenvector, the branch-specific mode predicate determines whether coordinate distinctness is required.",
+      "scope_and_credit": "Definition 1.1 uses the orthogonal complement of the constant vector. The three mode predicates are manuscript conventions for the Question 7.5 analogues.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjunction is inclusive. A branch fails if even one admissible support admits no certificate on the entire positive domain.",
+      "clause": "combined-target",
+      "conclusion": "The proposition holds when at least one entire branch holds. A proof of its negation answers all three component questions in the negative.",
+      "definitions": "The three operands are the separately defined universal normalized, adjacency and receiving-degree certificate claims.",
+      "dependencies": "The source target uses propositional disjunction. The fixed Trureturing result negates the definitionally corresponding disjunction by giving each branch negation.",
+      "hypotheses": "Each disjunct retains its own support class, operator and mode predicate, with one nonzero homogeneous integer polynomial chosen per support.",
+      "nonvacuity": "All three branches have positive weighting domains on actual supports. The pinned result identifies a counterexample support for each branch independently.",
+      "quantifiers": "The disjunction sits outside all graph and weight quantifiers. A single affirmative branch would have to cover every admissible support for its operator.",
+      "scope_and_credit": "The four paper authors ask all three components in Question 7.5. The frozen disjunction packages the three questions. The pinned Trureturing refutation supplies the three later negative answers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dab8b0a4426afbcbc044b9664e38625ba468e37b51aa559c0ba206e251adc61f",
+  "repository": "lean4human/L4H-20261210-232622-8FF7-PinedaMontoyaSeparatingWeightsForThreeGraphOperators",
+  "reviewer_operation": "site-review--LhedCANkcF59-eREbnDo3EjMGmUuaEpoC_s2Vbsb3M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four original authors explicitly ask the three operator analogues on page 14 of arXiv version 2611.21979v1. The certificate anchors retain the support quantifiers, the per-support natural degree and nonzero homogeneous integer polynomial, and both directions of the equivalence on all positive actual weights from the page 2 prototype. The operator anchors record the explicit mode and field conventions in the frozen manuscript. The separation anchors account for simple spectrum, every eigenvector coordinate and coordinate distinctness on the designated modes. The final anchor captures the scope of the frozen disjunction. The pinned refutation supplies all three branch negations and therefore answers all three components of the original question. The directed support anchor also records the arborescence definition and its use in the directed branch. The manuscript adopts the pinned dossier conventions for the three operator modes and fields, which Question 7.5 leaves implicit.",
+  "source_digest": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a",
+  "target_id": "proposition"
+}

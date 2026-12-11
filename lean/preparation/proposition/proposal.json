@@ -1,0 +1,132 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a nonzero homogeneous polynomial $P_G\\in\\mathbb Z[w_e:e\\in E]$ of some degree $d\\in\\mathbb N$ such that for every $w\\in(0,\\infty)^E$, the weighting is separating for the operator if and only if $P_G(w)\\ne 0$? Both the polynomial and its degree may depend on the support and the operator.",
+      "id": "certificate",
+      "lean_fragment": "  let NormalizedClaim : Prop :=\n    ∀ (n : ℕ), 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n      ∃ (degree : ℕ) (P : MvPolynomial (G.edgeSet) ℤ), P ≠ 0 ∧ P.IsHomogeneous degree ∧\n        ∀ w, Positive w → (normalizedSep G w ↔ MvPolynomial.eval₂ (Int.castRingHom ℝ) w P ≠ 0)\n  let AdjacencyClaim : Prop :=\n    ∀ (n : ℕ), 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n      ∃ (degree : ℕ) (P : MvPolynomial (G.edgeSet) ℤ), P ≠ 0 ∧ P.IsHomogeneous degree ∧\n        ∀ w, Positive w → (adjacencySep G w ↔ MvPolynomial.eval₂ (Int.castRingHom ℝ) w P ≠ 0)\n  let DirectedClaim : Prop :=\n    ∀ (n : ℕ), 2 ≤ n → ∀ G : Digraph (Fin n), (∀ i, ¬ G.Adj i i) →\n      HasSpanningOutArborescence G →\n      ∃ (degree : ℕ) (P : MvPolynomial (Arc G) ℤ), P ≠ 0 ∧ P.IsHomogeneous degree ∧\n        ∀ w, Positive w → (directedSep G w ↔ MvPolynomial.eval₂ (Int.castRingHom ℝ) w P ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The support has $n\\ge 2$ vertices and stays fixed as the weights vary. Each actual unordered edge or directed arc has a strictly positive real weight.",
+      "id": "support-and-weights",
+      "lean_fragment": "  let Positive {E : Type} (w : E → ℝ) : Prop := ∀ e, 0 < w e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A spanning out-arborescence is a subgraph on all vertices with exactly one directed path in the tree from the root to each vertex.",
+      "id": "spanning-out-arborescence",
+      "lean_fragment": "  let graphQuiver {n : ℕ} (G : Digraph (Fin n)) : Quiver (Fin n) :=\n    { Hom := fun i j => PLift (G.Adj i j) }\n  let HasSpanningOutArborescence {n : ℕ} (G : Digraph (Fin n)) : Prop :=\n    ∃ T : Digraph (Fin n), T ≤ G ∧ Nonempty (@Quiver.Arborescence (Fin n) (graphQuiver T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a connected simple undirected support, let $A$ be its weighted adjacency matrix and set $D_{ii}=\\sum_j A_{ij}$. The operator is $I-D^{-1/2}AD^{-1/2}$. Condition S3 applies to eigenvectors orthogonal to $(\\sqrt{D_{ii}})_i$.",
+      "id": "normalized-operator",
+      "lean_fragment": "  let normLap {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n    1 - Matrix.of fun i j => A i j / (Real.sqrt (∑ k, A i k) * Real.sqrt (∑ k, A j k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a connected simple undirected support, the operator is $A$. Condition S3 applies to eigenvectors with eigenvalues strictly below the largest eigenvalue.",
+      "id": "adjacency-operator",
+      "lean_fragment": "  let adjacencySep {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ) : Prop :=\n    Separating (weightedAdj G w)\n      (fun lam _ => ∃ μ, Module.End.HasEigenvalue (weightedAdj G w).mulVecLin μ ∧ lam < μ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a loopless directed support with a spanning out-arborescence, set $B_{ij}=w_{j\\to i}$ when the arc $j\\to i$ exists and zero otherwise. The operator is $\\operatorname{diag}(\\sum_j B_{ij})-B$, considered over the complex numbers. Condition S3 applies to eigenvectors with nonzero eigenvalues.",
+      "id": "directed-operator",
+      "lean_fragment": "    exact fun i j => if h : G.Adj j i then w ⟨(j, i), h⟩ else 0\n  let receivingLap {n : ℕ} (G : Digraph (Fin n))\n      (w : Arc G → ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n    diagonal (fun i => ∑ j, receivingAdj G w i j) - receivingAdj G w\n  let complexified {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :\n      Matrix (Fin n) (Fin n) ℂ :=\n    M.map Complex.ofReal",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The characteristic polynomial of the operator has no repeated root.",
+      "id": "simple-spectrum",
+      "lean_fragment": "      (S3Mode : K → (Fin n → K) → Prop) : Prop :=\n    M.charpoly.Separable ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every coordinate of every nonzero right eigenvector is nonzero, including eigenvectors at eigenvalue zero.",
+      "id": "all-eigenvector-coordinates",
+      "lean_fragment": "    (∀ lam x, Module.End.HasEigenvector M.mulVecLin lam x → ∀ i, x i ≠ 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every nonzero right eigenvector in the modes specified for the operator has pairwise distinct coordinates.",
+      "id": "distinct-mode-coordinates",
+      "lean_fragment": "    (∀ lam x, Module.End.HasEigenvector M.mulVecLin lam x →\n      S3Mode lam x → Function.Injective x)\n  let normalizedSep {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ) : Prop :=\n    Separating (normLap (weightedAdj G w))\n      (fun _ x => ∑ i, Real.sqrt (∑ j, weightedAdj G w i j) * x i = 0)\n  let adjacencySep {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ) : Prop :=\n    Separating (weightedAdj G w)\n      (fun lam _ => ∃ μ, Module.End.HasEigenvalue (weightedAdj G w).mulVecLin μ ∧ lam < μ)\n  let directedSep {n : ℕ} (G : Digraph (Fin n)) (w : Arc G → ℝ) : Prop :=\n    Separating (complexified (receivingLap G w)) (fun lam _ => lam ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each question ranges over all of its admissible supports. The Lean target asserts that at least one of the three questions has an affirmative answer.",
+      "id": "combined-target",
+      "lean_fragment": "  exact NormalizedClaim ∨ AdjacencyClaim ∨ DirectedClaim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-824330749b2efeb841544406e99991d3ee23a50d",
+  "reading": {
+    "en": {
+      "contribution": "This target records the three universal analogues as one disjunction. The fixed Trureturing solution gives a support for each operator on which every positive weighting has a nonzero right eigenvector with a zero coordinate. The resulting negation answers each of the three questions in the negative.",
+      "credit": "Santiago Pineda Montoya, Edisson Gallego González, Jaiberth Porras Barrera and Johan Heriberto Rúa Muñoz posed Question 7.5. Poignard, Pereira and Pade proved generic simplicity in the directed setting cited in that question. Trureturing supplied the subsequent formal refutation of all three analogues.",
+      "motivation": "The original theorem gives an exact polynomial test for simultaneous spectral separation of the weighted combinatorial Laplacian. Asking for the same type of test for three other operators isolates which parts of separation depend on the operator.",
+      "statement": "For each of the following three operators, ask whether this analogue of Theorem 1.2 holds for every admissible support. For a fixed support $G$, let $E$ be its set of actual edges or arcs. Is there a nonzero homogeneous polynomial $P_G\\in\\mathbb Z[w_e:e\\in E]$ of some degree $d\\in\\mathbb N$ such that for every $w\\in(0,\\infty)^E$, the weighting is separating for the operator if and only if $P_G(w)\\ne 0$? Both the polynomial and its degree may depend on the support and the operator.\n\n1. **Symmetric normalized Laplacian.** For a connected simple undirected support, let $A$ be its weighted adjacency matrix and set $D_{ii}=\\sum_j A_{ij}$. The operator is $I-D^{-1/2}AD^{-1/2}$. Condition S3 applies to eigenvectors orthogonal to $(\\sqrt{D_{ii}})_i$.\n2. **Weighted adjacency matrix.** For a connected simple undirected support, the operator is $A$. Condition S3 applies to eigenvectors with eigenvalues strictly below the largest eigenvalue.\n3. **Receiving-degree Laplacian.** For a loopless directed support with a spanning out-arborescence, set $B_{ij}=w_{j\\to i}$ when the arc $j\\to i$ exists and zero otherwise. The operator is $\\operatorname{diag}(\\sum_j B_{ij})-B$, considered over the complex numbers. Condition S3 applies to eigenvectors with nonzero eigenvalues.\n\nEach question ranges over all of its admissible supports. The Lean target asserts that at least one of the three questions has an affirmative answer.",
+      "title": "Polynomial certificates for separating weights of three graph operators"
+    },
+    "zh": {
+      "contribution": "冻结目标用一个析取式记录三个普遍推广。Trureturing 的固定解答为每个算子给出一个支撑图，其任何正权重下都存在带零坐标的非零右特征向量。该析取式的否证分别给出三个子问的否定答案。",
+      "credit": "Santiago Pineda Montoya、Edisson Gallego González、Jaiberth Porras Barrera 和 Johan Heriberto Rúa Muñoz 提出了问题 7.5。Poignard、Pereira 和 Pade 证明了该问题所引有向情形的泛型单谱。Trureturing 随后给出三个推广命题的形式化否证。",
+      "motivation": "原定理用一个多项式精确判定加权组合拉普拉斯矩阵是否同时满足三个谱分离条件。考察其他三个算子可判断这种分离性质在多大程度上取决于算子的选择。",
+      "statement": "对下列三种算子，分别问定理 1.2 的下述推广是否对每个符合条件的支撑图成立。给定支撑图 $G$，记 $E$ 为其实际的无向边集或有向弧集。是否存在次数为某个 $d\\in\\mathbb N$ 的非零齐次多项式 $P_G\\in\\mathbb Z[w_e:e\\in E]$，使得对任意 $w\\in(0,\\infty)^E$，权重 $w$ 对相应算子是分离的当且仅当 $P_G(w)\\ne 0$？次数和多项式都可以依赖于支撑图和算子。\n\n1. **对称归一化拉普拉斯矩阵。** 对连通简单无向支撑图，记其加权邻接矩阵为 $A$，令 $D_{ii}=\\sum_j A_{ij}$。算子为 $I-D^{-1/2}AD^{-1/2}$。条件 S3 适用于与向量 $(\\sqrt{D_{ii}})_i$ 正交的特征向量。\n2. **加权邻接矩阵。** 对连通简单无向支撑图，算子为 $A$。条件 S3 适用于特征值严格小于最大特征值的特征向量。\n3. **入度拉普拉斯矩阵。** 对含生成外向树的无自环有向支撑图，令 $B_{ij}=w_{j\\to i}$（若弧 $j\\to i$ 存在），其余矩阵元为零。算子为 $\\operatorname{diag}(\\sum_j B_{ij})-B$，视作复矩阵。条件 S3 适用于特征值非零的特征向量。\n\n三个子问分别量化各自的全部支撑图。Lean 目标表述至少有一个子问得到肯定回答。",
+      "title": "三种图算子是否都有分离权重的多项式判据？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232622-8FF7-PinedaMontoyaSeparatingWeightsForThreeGraphOperators",
+  "review_scope": {
+    "boundary_cases": "The lower bound excludes empty and singleton supports. Connectedness and strictly positive edge weights give strictly positive undirected degrees. Zero-weight assignments are outside the domain, whereas eigenvectors at eigenvalue zero remain subject to the second separation condition.",
+    "correspondence": {
+      "conclusion": "Each branch asserts that every admissible support has a single nonzero homogeneous polynomial with integer coefficients whose nonvanishing is equivalent to separation throughout the positive weight domain. The frozen proposition is the disjunction of the three branches.",
+      "correspondence": "The positive weight predicate, matrix constructions, eigenvector predicate and coordinate injectivity implement the manuscript. The existential degree and polynomial are inside the quantifier over supports and outside the quantifier over weights. Real evaluation uses the integer coefficient map.",
+      "definitions": "For an undirected simple support the weight belongs to the unordered edge, and nonedges have matrix entry zero. For the directed support the weight belongs to the ordered arc, and the column is its tail. The operators use symmetric normalization, the weighted adjacency itself, and the complexification of the receiving-degree Laplacian, respectively.",
+      "hypotheses": "Each finite support has at least two vertices. The two undirected graphs are connected. The directed graph has no loops and contains a spanning tree oriented away from its root. Weights are real and strictly positive on every actual edge or arc.",
+      "reviewer": "site-review--LhedCANkcF59-eREbnDo3EjMGmUuaEpoC_s2Vbsb3M",
+      "scope": "The paper asks about all three operators in Question 7.5. The frozen registration follows the pinned dossier in choosing a support-dependent natural degree, connected undirected supports, symmetric normalization, the receiving convention and the three stated mode predicates. The disjunction records whether any entire branch holds, and its negation settles each branch. The common second separation condition suffices for the three counterexamples. Questions 7.3 and 7.4 independently concern the combinatorial Laplacian.",
+      "source_statement": "The four authors ask three operator analogues of Theorem 1.2 in arXiv version 2611.21979v1, section 7, Question 7.5, page 14. Definition 1.1 and Theorem 1.2 on page 2 give the separation conditions and the model certificate."
+    },
+    "dependencies": "The frozen target uses Mathlib definitions for graphs, quiver arborescences, matrices, eigenvectors and multivariate polynomials. Poignard, Pereira and Pade supply directed generic simplicity as background. The pinned Trureturing result gives the complete refutation.",
+    "domains": "Vertex labels use the first n finite indices. Unordered edges and ordered arcs index the real weight variables. Right eigenvectors are real in the symmetric branches and complex in the directed branch.",
+    "nonvacuity": "Each of the three graph classes is nonempty and admits strictly positive weights. The solution uses an undirected path on five vertices for both symmetric operators and a directed path on three vertices for the receiving-degree operator.",
+    "preparer": "site-publication-824330749b2efeb841544406e99991d3ee23a50d",
+    "reviewer": "site-review--LhedCANkcF59-eREbnDo3EjMGmUuaEpoC_s2Vbsb3M",
+    "source_sha256": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a",
+    "target_digest": "c695d42a6276da440c8671bc26132cc8fed6ef72d0f8bf7b80905143885ca02d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Santiago Pineda Montoya",
+      "Edisson Gallego González",
+      "Jaiberth Porras Barrera",
+      "Johan Heriberto Rúa Muñoz"
+    ],
+    "locator": "arXiv:2611.21979v1, Section 7, Question 7.5 (Other operators), printed p. 14. Definition 1.1 and Theorem 1.2 are on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Pineda Montoya, Gallego González, Porras Barrera and Rúa Muñoz posed the three extensions. Poignard, Pereira and Pade proved generic simple directed Laplacian spectrum in the cited setting. The Trureturing formalization gives a refutation for each operator.",
+    "revision": "824330749b2efeb841544406e99991d3ee23a50d",
+    "sha256": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a"
+  },
+  "source_digest": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a",
+  "sources": {
+    "README.md": {
+      "sha256": "46c0d2a039578cd6c1f6b867349fe629a657c9956242e0f64012a26e4cd1063a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop := by\n  let Positive {E : Type} (w : E → ℝ) : Prop := ∀ e, 0 < w e\n\n  -- Weighted undirected matrices.\n  let weightedAdj {n : ℕ} (G : SimpleGraph (Fin n))\n      (w : G.edgeSet → ℝ) : Matrix (Fin n) (Fin n) ℝ := by\n    classical\n    exact fun i j => if h : G.Adj i j then w ⟨s(i, j), h⟩ else 0\n  let normLap {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n    1 - Matrix.of fun i j => A i j / (Real.sqrt (∑ k, A i k) * Real.sqrt (∑ k, A j k))\n\n  -- Directed matrices with rows receiving arcs.\n  let Arc {n : ℕ} (G : Digraph (Fin n)) :=\n    {ij : Fin n × Fin n // G.Adj ij.1 ij.2}\n  let graphQuiver {n : ℕ} (G : Digraph (Fin n)) : Quiver (Fin n) :=\n    { Hom := fun i j => PLift (G.Adj i j) }\n  let HasSpanningOutArborescence {n : ℕ} (G : Digraph (Fin n)) : Prop :=\n    ∃ T : Digraph (Fin n), T ≤ G ∧ Nonempty (@Quiver.Arborescence (Fin n) (graphQuiver T))\n  let receivingAdj {n : ℕ} (G : Digraph (Fin n))\n      (w : Arc G → ℝ) : Matrix (Fin n) (Fin n) ℝ := by\n    classical\n    exact fun i j => if h : G.Adj j i then w ⟨(j, i), h⟩ else 0\n  let receivingLap {n : ℕ} (G : Digraph (Fin n))\n      (w : Arc G → ℝ) : Matrix (Fin n) (Fin n) ℝ :=\n    diagonal (fun i => ∑ j, receivingAdj G w i j) - receivingAdj G w\n  let complexified {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :\n      Matrix (Fin n) (Fin n) ℂ :=\n    M.map Complex.ofReal\n\n  -- Separation conditions and the choice of modes for S3.\n  let Separating {K : Type} [Field K] {n : ℕ} (M : Matrix (Fin n) (Fin n) K)\n      (S3Mode : K → (Fin n → K) → Prop) : Prop :=\n    M.charpoly.Separable ∧\n    (∀ lam x, Module.End.HasEigenvector M.mulVecLin lam x → ∀ i, x i ≠ 0) ∧\n    (∀ lam x, Module.End.HasEigenvector M.mulVecLin lam x →\n      S3Mode lam x → Function.Injective x)\n  let normalizedSep {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ) : Prop :=\n    Separating (normLap (weightedAdj G w))\n      (fun _ x => ∑ i, Real.sqrt (∑ j, weightedAdj G w i j) * x i = 0)\n  let adjacencySep {n : ℕ} (G : SimpleGraph (Fin n)) (w : G.edgeSet → ℝ) : Prop :=\n    Separating (weightedAdj G w)\n      (fun lam _ => ∃ μ, Module.End.HasEigenvalue (weightedAdj G w).mulVecLin μ ∧ lam < μ)\n  let directedSep {n : ℕ} (G : Digraph (Fin n)) (w : Arc G → ℝ) : Prop :=\n    Separating (complexified (receivingLap G w)) (fun lam _ => lam ≠ 0)\n\n  -- Universal polynomial certificates for the three operators.\n  let NormalizedClaim : Prop :=\n    ∀ (n : ℕ), 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n      ∃ (degree : ℕ) (P : MvPolynomial (G.edgeSet) ℤ), P ≠ 0 ∧ P.IsHomogeneous degree ∧\n        ∀ w, Positive w → (normalizedSep G w ↔ MvPolynomial.eval₂ (Int.castRingHom ℝ) w P ≠ 0)\n  let AdjacencyClaim : Prop :=\n    ∀ (n : ℕ), 2 ≤ n → ∀ G : SimpleGraph (Fin n), G.Connected →\n      ∃ (degree : ℕ) (P : MvPolynomial (G.edgeSet) ℤ), P ≠ 0 ∧ P.IsHomogeneous degree ∧\n        ∀ w, Positive w → (adjacencySep G w ↔ MvPolynomial.eval₂ (Int.castRingHom ℝ) w P ≠ 0)\n  let DirectedClaim : Prop :=\n    ∀ (n : ℕ), 2 ≤ n → ∀ G : Digraph (Fin n), (∀ i, ¬ G.Adj i i) →\n      HasSpanningOutArborescence G →\n      ∃ (degree : ℕ) (P : MvPolynomial (Arc G) ℤ), P ≠ 0 ∧ P.IsHomogeneous degree ∧\n        ∀ w, Positive w → (directedSep G w ↔ MvPolynomial.eval₂ (Int.castRingHom ℝ) w P ≠ 0)\n  exact NormalizedClaim ∨ AdjacencyClaim ∨ DirectedClaim\n",
+    "state": "preparing",
+    "target_digest": "c695d42a6276da440c8671bc26132cc8fed6ef72d0f8bf7b80905143885ca02d"
+  },
+  "target_id": "proposition"
+}
